@@ -415,6 +415,84 @@ button:focus-visible {
   width: 300px;
 }
 
+.escolha-tipo {
+  animation: rise 0.28s var(--ease);
+  margin-top: 0.5rem;
+}
+
+.escolha-tipo__titulo {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+}
+
+.escolha-tipo__sub {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.escolha-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+/* Sobrescreve o estilo global de <button> para parecer um card */
+.escolha-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--surface);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.escolha-card:hover {
+  background: var(--bg);
+  border-color: #b8c0d0;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.escolha-card.selecionado {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+  box-shadow: 0 0 0 3px var(--navy-soft);
+}
+
+.escolha-card__icone {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.escolha-card__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.escolha-card__texto strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.escolha-card__texto span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
 
 /* =====================================================
    4. PÁGINA: PAINEL DE CONTROLE (dashboard.html)

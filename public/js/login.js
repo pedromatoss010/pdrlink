@@ -195,6 +195,12 @@ async function tratarLoginGoogle(respostaGoogle) {
     }
 
     localStorage.setItem('username', dados.user.username);
+
+    if (dados.isNewUser) {
+      mostrarEscolhaTipo()
+      return
+    }
+    
     window.location.href = '/dashboard.html';
   } catch (err) {
     console.error('[Google Login Erro]:', err);
@@ -219,3 +225,53 @@ window.addEventListener('load', () => {
     );
   }
 });
+
+let tipoEscolhidoGoogle = 'pessoa';
+
+document.querySelectorAll('.escolha-card').forEach(card => {
+  card.addEventListener('click', () => {
+    tipoEscolhidoGoogle = card.dataset.tipo;
+
+    document.querySelectorAll('.escolha-card').forEach(c => {
+      c.classList.toggle('selecionado', c.dataset.tipo === tipoEscolhidoGoogle);
+    });
+  });
+});
+
+function mostrarEscolhaTipo() {
+  document.querySelector('.tabs').style.display = 'none';
+  document.getElementById('formLogin').style.display = 'none';
+  document.getElementById('formRegistro').style.display = 'none';
+  document.getElementById('formVerificacao').style.display = 'none';
+  document.getElementById('blocoSocial').style.display = 'none';
+
+  document.getElementById('formEscolhaTipo').style.display = 'block';
+  document.getElementById('mensagemErro').textContent = '';
+}
+
+document.getElementById('btnConfirmarTipo').onclick = async () => {
+  const btn = document.getElementById('btnConfirmarTipo');
+  const erroEl = document.getElementById('mensagemErro');
+  definirCarregando(btn, true);
+  erroEl.textContent = '';
+
+  try {
+    const resp = await apiFetch('/api/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ account_type: tipoEscolhidoGoogle })
+    });
+
+    if (!resp.ok) {
+      const dados = await resp.json();
+      erroEl.textContent = dados.error || 'Não foi possível salvar sua escolha.';
+      return;
+    }
+
+    window.location.href = '/dashboard.html';
+  } catch (err) {
+    erroEl.textContent = err.message;
+  } finally {
+    definirCarregando(btn, false);
+  }
+};

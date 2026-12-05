@@ -235,6 +235,7 @@ router.post('/google', loginLimiter, async (req, res) => {
 
     let userResult = await pool.query('SELECT * FROM users WHERE google_id = $1', [googleId]);
     let user = userResult.rows[0];
+    isNewUser = false;
 
     if (!user) {
       userResult = await pool.query('SELECT * FROM users WHERE LOWER(email) = LOWER($1)', [email]);
@@ -302,6 +303,7 @@ router.post('/google', loginLimiter, async (req, res) => {
         [finalUsername, email, name || finalUsername, picture || null, googleId, validTimezone]
       );
       user = insertResult.rows[0];
+      isNewUser = true;
     }
 
     const token = jwt.sign(
@@ -315,6 +317,7 @@ router.post('/google', loginLimiter, async (req, res) => {
     res.cookie('csrfToken', csrfToken, { ...cookieOptionsBase, httpOnly: false });
 
     return res.json({
+      isNewUser,
       user: {
         id: user.id,
         username: user.username,

@@ -47,24 +47,31 @@
     </div>
 
     <!-- Divisor "ou" -->
-    <div style="display: flex; align-items: center; margin: 20px 0;">
-      <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15);"></div>
-      <span style="padding: 0 10px; color: #888; font-size: 13px;">ou</span>
-      <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15);"></div>
-    </div>
+    <div id="blocoSocial">
+      <div style="display: flex; align-items: center; margin: 20px 0;">
+        <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15);"></div>
+        <span style="padding: 0 10px; color: #888; font-size: 13px;">ou</span>
+        <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15);"></div>
+      </div>
 
-    <!-- Botão Oficial do Google -->
-    <div id="googleButtonDiv" style="display: flex; justify-content: center; margin-bottom: 15px;"></div>
-    <!-- Aviso Legal de Termos -->
-    <p style="font-family: 'Manrope', sans-serif; font-size: 0.8rem; color: var(--text-muted); text-align: center; margin: 0 auto 1.2rem auto; line-height: 1.45; max-width: 310px;">
-      Ao continuar, você concorda com os 
-      <a href="/termos.html" target="_blank" style="color: var(--navy); font-weight: 700; text-decoration: underline;">Termos de Uso</a> e a 
-      <a href="/privacidade.html" target="_blank" style="color: var(--navy); font-weight: 700; text-decoration: underline;">Política de Privacidade</a>.
-    </p>
+
+      <!-- Botão Oficial do Google -->
+      <div id="googleButtonDiv" style="display: flex; justify-content: center; margin-bottom: 15px;"></div>
+      <!-- Aviso Legal de Termos -->
+      <p
+        style="font-family: 'Manrope', sans-serif; font-size: 0.8rem; color: var(--text-muted); text-align: center; margin: 0 auto 1.2rem auto; line-height: 1.45; max-width: 310px;">
+        Ao continuar, você concorda com os
+        <a href="/termos.html" target="_blank"
+          style="color: var(--navy); font-weight: 700; text-decoration: underline;">Termos de Uso</a> e a
+        <a href="/privacidade.html" target="_blank"
+          style="color: var(--navy); font-weight: 700; text-decoration: underline;">Política de Privacidade</a>.
+      </p>
+    </div>
     <!-- NOVA ABA DE VERIFICAÇÃO -->
     <div id="formVerificacao" style="display: none; text-align: center; margin-top: 20px;">
       <h3 style="color: #333;">Verifique seu E-mail</h3>
-      <p style="color: #666; font-size: 14px;">Enviamos um código de 6 dígitos para <br><strong id="emailDestino"></strong>.</p>
+      <p style="color: #666; font-size: 14px;">Enviamos um código de 6 dígitos para <br><strong
+          id="emailDestino"></strong>.</p>
 
       <div style="margin: 20px 0;">
         <input type="text" id="codigoVerificacao" placeholder="000000" maxlength="6"
@@ -80,6 +87,32 @@
         style="width: 100%; padding: 12px; background-color: transparent; color: #007bff; border: 1px solid #007bff; border-radius: 6px; cursor: pointer; font-size: 16px;">
         Voltar ao Login
       </button>
+    </div>
+
+        <!-- ETAPA PÓS-GOOGLE: ESCOLHA DO TIPO DE CONTA -->
+    <div id="formEscolhaTipo" class="escolha-tipo" style="display: none;">
+      <h3 class="escolha-tipo__titulo">Como você vai usar o pdrLink?</h3>
+      <p class="escolha-tipo__sub">Escolha o perfil ideal para personalizar sua página.</p>
+
+      <div class="escolha-cards">
+        <button type="button" class="escolha-card selecionado" data-tipo="pessoa">
+          <div class="escolha-card__icone">👤</div>
+          <div class="escolha-card__texto">
+            <strong>Criador / Pessoal</strong>
+            <span>Para reunir redes sociais, portfólio e contatos.</span>
+          </div>
+        </button>
+
+        <button type="button" class="escolha-card" data-tipo="loja">
+          <div class="escolha-card__icone">🏪</div>
+          <div class="escolha-card__texto">
+            <strong>Marca / Negócio Local</strong>
+            <span>Inclui status de Aberto/Fechado e horário de funcionamento.</span>
+          </div>
+        </button>
+      </div>
+
+      <button type="button" id="btnConfirmarTipo">Continuar para o Painel</button>
     </div>
 
     <p class="erro" id="mensagemErro"></p>

@@ -19,8 +19,8 @@ const uploadLimiter = rateLimit({
 });
 
 const profileValidation = [
-  body('display_name').trim().isLength({ max: 100 }),
-  body('bio').trim().isLength({ max: 300 }),
+  body('display_name').optional().trim().isLength({ max: 100 }),
+  body('bio').optional().trim().isLength({ max: 300 }),
   body('account_type').optional().isIn(['pessoa', 'loja']).withMessage('Tipo de conta inválido')
 ];
 
@@ -46,8 +46,8 @@ router.put('/', profileValidation, async (req, res) => {
   try {
     const result = await pool.query(
       `UPDATE users
-          SET display_name = $1,
-              bio = $2,
+          SET display_name = COALESCE($1, display_name),
+              bio = COALESCE($2, bio),
               account_type = COALESCE($3, account_type)
         WHERE id = $4
         RETURNING username, display_name, bio, avatar_url, account_type`,
